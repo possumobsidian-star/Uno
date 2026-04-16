@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uno Rule Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="menu-panel">
+      <div class="menu-hero">
+        <p class="eyebrow">Rule Mixer</p>
+        <h1>Uno Rule Lab</h1>
+        <p class="hero-copy">
+          A browser card table inspired by Uno, with a built-in menu for flipping between
+          classic rules and chaos-heavy house variants.
+        </p>
+      </div>
+
+      <section class="panel-card">
+        <div class="section-head">
+          <h2>Preset Tables</h2>
+          <p>Choose a mode, then restart the match.</p>
+        </div>
+        <div class="preset-grid">
+          <button class="preset-card" data-preset="classic" type="button">
+            <strong>Classic Showdown</strong>
+            <span>Traditional pressure with clean draw-one turns.</span>
+          </button>
+          <button class="preset-card" data-preset="stackAttack" type="button">
+            <strong>Stack Attack</strong>
+            <span>Pass draw cards down the line and build bigger penalties.</span>
+          </button>
+          <button class="preset-card" data-preset="sevenZero" type="button">
+            <strong>Seven-O Switch</strong>
+            <span>Sevens swap hands and zero rotates the whole table.</span>
+          </button>
+          <button class="preset-card" data-preset="houseParty" type="button">
+            <strong>House Party</strong>
+            <span>Stacking, seven-zero, and auto-play on freshly drawn cards.</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <div class="section-head">
+          <h2>Custom Toggles</h2>
+          <p>Mix your own house rules.</p>
+        </div>
+        <label class="toggle-row">
+          <span>Stack draw cards</span>
+          <input id="stackingToggle" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>Enable seven-zero swaps</span>
+          <input id="sevenZeroToggle" type="checkbox" />
+        </label>
+        <label class="toggle-row">
+          <span>Auto-play a legal drawn card</span>
+          <input id="drawnPlayToggle" type="checkbox" />
+        </label>
+      </section>
+
+      <section class="panel-card preview-card">
+        <div class="section-head">
+          <h2>Next Match</h2>
+          <p>These settings become live when you restart the table.</p>
+        </div>
+        <h3 id="draftRuleName">Classic Showdown</h3>
+        <p id="draftRuleDescription"></p>
+        <div id="draftRuleChips" class="chip-row"></div>
+        <button id="newGameButton" class="primary-button" type="button">Start New Game</button>
+      </section>
+    </aside>
+
+    <main class="table-panel">
+      <header class="status-bar">
+        <div class="status-cluster">
+          <span class="status-label">Live table</span>
+          <strong id="liveRuleName">Classic Showdown</strong>
+          <div id="liveRuleChips" class="chip-row chip-row-live"></div>
+        </div>
+        <div class="status-grid">
+          <div class="status-cell">
+            <span>Turn</span>
+            <strong id="turnLabel">You</strong>
+          </div>
+          <div class="status-cell">
+            <span>Direction</span>
+            <strong id="directionLabel">Clockwise</strong>
+          </div>
+          <div class="status-cell">
+            <span>Color</span>
+            <strong id="colorLabel">Red</strong>
+          </div>
+          <div class="status-cell">
+            <span>Penalty</span>
+            <strong id="penaltyLabel">Clear</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="ai-lane">
+        <article class="seat" id="seat-1"></article>
+        <article class="seat" id="seat-2"></article>
+        <article class="seat" id="seat-3"></article>
+      </section>
+
+      <section class="table-grid">
+        <div class="table-stage">
+          <div class="table-glow"></div>
+          <p id="statusMessage" class="status-message"></p>
+
+          <div class="pile-row">
+            <div class="pile-stack">
+              <div class="pile-label">
+                <span>Draw Pile</span>
+                <strong id="drawPileCount">0</strong>
+              </div>
+              <div class="pile-card card-back">
+                <span>UNO</span>
+              </div>
+            </div>
+
+            <div class="pile-stack">
+              <div class="pile-label">
+                <span>Discard</span>
+                <strong id="discardLabel">-</strong>
+              </div>
+              <div id="discardPile" class="discard-slot"></div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="drawButton" class="secondary-button" type="button">Draw Card</button>
+          </div>
+
+          <div id="promptArea" class="prompt-area"></div>
+        </div>
+
+        <aside class="log-panel">
+          <div class="section-head">
+            <h2>Match Feed</h2>
+            <p>Latest plays stay at the top.</p>
+          </div>
+          <div id="logList" class="log-list"></div>
+        </aside>
+      </section>
+
+      <section class="human-area">
+        <div class="human-head">
+          <div>
+            <span class="status-label">Your hand</span>
+            <h2>You</h2>
+          </div>
+          <strong id="handMeta">0 cards</strong>
+        </div>
+        <div id="humanHand" class="human-hand"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
